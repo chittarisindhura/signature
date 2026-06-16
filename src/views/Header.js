@@ -100,6 +100,7 @@ const Header = ({HeaderColor}) => {
           )}
         </div>
         </div>
+        <p>Please sign <a href="/signature">here</a></p>
     
 
   {/* login modal */}

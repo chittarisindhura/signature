@@ -1,6 +1,7 @@
 import React from "react"
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Header from "./views/Header.js";
+import SignatureJs from "./views/SignatureJs.js"
 import './App.css';
 
 function App() {
@@ -9,7 +10,7 @@ function App() {
     <Router>
 <Routes>
 <Route path="/" element={<Header />} />
-{/* <Route path="/about" element={<About />} /> */}
+<Route path="/signature" element={<SignatureJs />} /> 
 </Routes>
 </Router>
     </div>
