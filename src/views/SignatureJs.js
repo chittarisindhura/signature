@@ -1,9 +1,20 @@
 import '../App.css';
-const SignatureJS = () => {
-document.addEventListener('DOMContentLoaded', () => {
-    const canvas = document.getElementById('signatureCanvas');
-    const ctx = canvas.getContext('2d');
+import { useRef, useEffect } from 'react';
 
+const SignatureJS = () => {
+  const canvasRef = useRef(null);
+  let canvas;
+  let ctx;
+  useEffect (() => {
+document.addEventListener('DOMContentLoaded', () => {
+
+  //  canvas = document.getElementById('signatureCanvas');
+     canvas = canvasRef.current;
+      if (!canvas) return;
+   ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+console.log(canvas)
     let isDrawing = false;
     function startDrawing(e) {
       isDrawing = true;
@@ -27,32 +38,32 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.beginPath();
       ctx.moveTo(x, y);
     }
-
     function stopDrawing() {
       isDrawing = false;
       ctx.beginPath();
     }
+
     canvas.addEventListener('mousedown', startDrawing);
     canvas.addEventListener('mousemove', draw);
     canvas.addEventListener('mouseup', stopDrawing);
     canvas.addEventListener('mouseleave', stopDrawing);
-
+    
     canvas.addEventListener('touchstart', startDrawing);
     canvas.addEventListener('touchmove', draw);
     canvas.addEventListener('touchend', stopDrawing);
 
-function clearSignature() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    function clearSignature() {
+      // ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
-
+    
     function submitSignature() {
       if (ctx.getImageData(0, 0, canvas.width, canvas.height).data.every(pixel => pixel === 0)) {
         alert("Please provide a signature first.");
         return;
       }
-
+      
       const dataURL = canvas.toDataURL('image/png');
-       fetch('/api/save-signature', {
+      fetch('/api/save-signature', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ signatureImage: dataURL })
@@ -61,15 +72,16 @@ function clearSignature() {
       .then(data => alert('Signature saved successfully!'))
       .catch(error => console.error('Error:', error));
     }
-})
+  })
+  },[])
     return(
 <div>
       <h2>Please Sign Below</h2>
-  <canvas id="signatureCanvas" width="400" height="200"></canvas>
+  <canvas ref={canvasRef} id="signatureCanvas" width="400" height="200"></canvas>
   
-  <div class="buttons">
-    <button class="clear" onclick="clearSignature()">Clear</button>
-    <button class="submit" onclick="submitSignature()">Submit</button>
+  <div className="buttons">
+    <button className="clear" onclick="clearSignature()">Clear</button>
+    <button className="submit" onclick="submitSignature()">Submit</button>
   </div>
    
 </div>

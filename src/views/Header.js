@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import $ from "jquery";
+import SignatureJS from "./SignatureJs";
 const Header = ({HeaderColor}) => {
   const color = HeaderColor ? "HeaderColor" : "transparent";
   const [name, setName] = useState("");
@@ -28,7 +29,7 @@ const Header = ({HeaderColor}) => {
  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const ApiUrl = "http://localhost:3000/login";
+    const ApiUrl = "http://localhost:5000/login";
     const res = await axios.post(ApiUrl, { username: email, password });
     if (res.status === 200) {
       const users = res.data;
@@ -100,7 +101,7 @@ const Header = ({HeaderColor}) => {
           )}
         </div>
         </div>
-        <p>Please sign <a href="/signature">here</a></p>
+        <SignatureJS />
     
 
   {/* login modal */}
